@@ -1,3 +1,20 @@
+# Minesweeper for Android
+
+An Android take on Minesweeper with a pixel-art look, built in Java with Firebase as my final high school software engineering project (5 units).
+
+- **Game:** grid size changes with the difficulty level
+- **Accounts:** sign up by email, or play as a guest with limited features
+- **Progress:** personal records per difficulty, game history, stats and achievements
+- **Shop and inventory:** spend points earned in games on items
+- **Friends:** send requests by email and see other players' scores
+- **Extras:** daily reminders, sharing results, background music and a rules screen
+
+Graphics by Uri Bashkin. Music by "Jorel."
+
+The full description in Hebrew is below.
+
+---
+
 # **🎮 פרויקט מסכם בהנדסת תוכנה - 5 יח"ל**  
 
 <div align="center">
