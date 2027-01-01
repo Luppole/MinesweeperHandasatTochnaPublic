@@ -76,12 +76,13 @@ abstract class Screen extends AppCompatActivity {
         return view;
     }
 
-    void addRow(LinearLayout list, CharSequence name, CharSequence about, CharSequence value) {
+    View addRow(LinearLayout list, CharSequence name, CharSequence about, CharSequence value) {
         ItemRowBinding row = ItemRowBinding.inflate(LayoutInflater.from(this), list, true);
         row.name.setText(name);
         row.about.setText(about);
         row.about.setVisibility(about == null ? View.GONE : View.VISIBLE);
         row.value.setText(value);
+        return row.getRoot();
     }
 
     int pixels(int dp) {

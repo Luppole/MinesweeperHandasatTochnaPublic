@@ -82,8 +82,10 @@ public final class PlayerActivity extends Screen {
                 case DAILY -> getString(R.string.history_daily, when);
                 case FRIEND -> getString(R.string.history_friend, when);
             };
-            addRow(list, getString(game.won() ? R.string.history_won : R.string.history_lost, name(game.level()),
-                    game.seconds()), about, null);
+            View row = addRow(list, getString(game.won() ? R.string.history_won : R.string.history_lost, name(game.level()),
+                    game.seconds()), about, game.moves() == null ? null : getString(R.string.watch));
+            if (game.moves() == null) continue;
+            row.setOnClickListener(view -> startActivity(ReplayActivity.of(this, game.code(), game.moves())));
         }
     }
 
