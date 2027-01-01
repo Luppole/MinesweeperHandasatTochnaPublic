@@ -61,6 +61,7 @@ public final class GameActivity extends Screen implements BoardView.Listener {
         views.flag.setOnClickListener(view -> setFlagging(true));
         views.items.setOnClickListener(view -> chooseItem());
         views.again.setOnClickListener(view -> startFresh(board.level));
+        views.watch.setOnClickListener(view -> startActivity(ReplayActivity.of(this, board.code(), board.moves())));
         views.challenge.setOnClickListener(view -> challenge());
         setFlagging(false);
         arrange(getResources().getConfiguration());
@@ -227,6 +228,12 @@ public final class GameActivity extends Screen implements BoardView.Listener {
             lines.add(getString(R.string.won_achievement, getString(one.title)));
         }
         if (!won) lines.add(getString(R.string.lost_text));
+        views.watch.setVisibility(board.moves() == null ? View.GONE : View.VISIBLE);
+        if (board.moves() != null) {
+            int guesses = new Replay(board, board.moves()).guesses();
+            lines.add(guesses == 0 ? getString(R.string.guesses_none)
+                    : getResources().getQuantityString(R.plurals.guesses, guesses, guesses));
+        }
         views.resultText.setText(String.join("\n", lines));
         views.resultText.setVisibility(lines.isEmpty() ? View.GONE : View.VISIBLE);
     }

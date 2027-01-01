@@ -18,6 +18,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.customview.widget.ExploreByTouchHelper;
 
+import java.util.Collection;
 import java.util.List;
 
 /** Draws the board with the tile pictures, and turns touches into cells. */
@@ -45,6 +46,7 @@ public final class BoardView extends View {
     private Listener listener;
     private boolean showMines;
     private Solver.Step hint;
+    private Collection<Integer> marked = List.of();
     /** The board lies on its side when that makes the tiles larger. */
     private boolean turned;
     private int size;
@@ -86,6 +88,7 @@ public final class BoardView extends View {
         this.board = board;
         this.listener = listener;
         hint = null;
+        marked = List.of();
         showMines = false;
         setContentDescription(getContext().getString(R.string.board, board.level.rows, board.level.columns));
         measureTiles();
@@ -104,6 +107,12 @@ public final class BoardView extends View {
 
     void showHint(Solver.Step step) {
         hint = step;
+        changed();
+    }
+
+    /** Puts a frame around some cells. */
+    void showMarked(Collection<Integer> cells) {
+        marked = cells;
         changed();
     }
 
@@ -157,7 +166,7 @@ public final class BoardView extends View {
             else if (lost && board.isFlagged(cell) && !board.isMine(cell)) cross(canvas);
             if (hint != null && hint.safe().contains(cell)) tint(canvas, 0x8043B35A);
             if (hint != null && hint.because().contains(cell)) tint(canvas, 0x66E8B62D);
-            if (cells.getKeyboardFocusedVirtualViewId() == cell) frame(canvas);
+            if (marked.contains(cell) || cells.getKeyboardFocusedVirtualViewId() == cell) frame(canvas);
         }
     }
 

@@ -15,6 +15,7 @@ import android.os.Looper;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.SeekBar;
 import android.widget.TextView;
 
 import org.junit.Before;
@@ -182,6 +183,55 @@ public class ScreensTest {
         game.findViewById(R.id.again).performClick();
         assertEquals("Time 0", text(game, R.id.time));
         assertEquals(View.GONE, game.findViewById(R.id.result).getVisibility());
+    }
+
+    @Test
+    public void aLostGameCanBeWatchedAgain() throws Exception {
+        Board board = new Board(Level.MEDIUM, 3);
+        board.begin(75);
+        GameActivity game = play(board);
+        for (int i = 0; i < 12; i++) {
+            int safe = board.provenSafe().iterator().next();
+            board.dig(safe);
+            game.onTap(safe);
+            int mine = closed(board, true);
+            if (i % 4 == 0 && !board.isFlagged(mine)) {
+                board.toggleFlag(mine);
+                game.onHold(mine);
+            }
+        }
+        int mine = 0;
+        while (!board.isMine(mine) || board.isFlagged(mine)) mine++;
+        game.onTap(mine);
+        assertTrue(text(game, R.id.result_text).endsWith("1 guess"));
+        picture(game, "lost");
+        game.findViewById(R.id.watch).performClick();
+        ReplayActivity replay = open(ReplayActivity.class, Shadows.shadowOf(game).getNextStartedActivity());
+        int moves = ((SeekBar) replay.findViewById(R.id.place)).getMax();
+        assertEquals("Move 0 of " + moves, text(replay, R.id.count));
+        replay.findViewById(R.id.next).performClick();
+        assertEquals("The numbers proved that this was safe.", text(replay, R.id.message));
+        replay.findViewById(R.id.guess).performClick();
+        assertEquals("Move " + moves + " of " + moves, text(replay, R.id.count));
+        assertEquals("Boom! A guess. The numbers proved that the green tiles were safe.", text(replay, R.id.message));
+        picture(replay, "replay");
+        replay.findViewById(R.id.play).performClick();
+        wait(1_500);
+        assertEquals("Move 2 of " + moves, text(replay, R.id.count));
+        wait(700 * moves);
+        assertEquals("Move " + moves + " of " + moves, text(replay, R.id.count));
+        assertEquals("Play", text(replay, R.id.play));
+        assertTrue(all(open(PlayerActivity.class, null)).contains("Watch"));
+    }
+
+    @Test
+    @Config(qualifiers = "w844dp-h390dp-land-xhdpi")
+    public void theReplayFitsALyingPhone() throws Exception {
+        sample.dig(closed(sample, true));
+        ReplayActivity replay = open(ReplayActivity.class,
+                ReplayActivity.of(context, sample.code(), sample.moves()));
+        replay.findViewById(R.id.next).performClick();
+        picture(replay, "replay_wide");
     }
 
     @Test

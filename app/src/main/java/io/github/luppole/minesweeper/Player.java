@@ -13,6 +13,8 @@ import java.util.Map;
 /** Everything about one player: points, items, records and past games. */
 final class Player {
     private static final int GAMES_KEPT = 100;
+    /** Only the last games can be watched again, to keep the saved file small. */
+    static final int REPLAYS_KEPT = 20;
 
     enum Kind { NORMAL, DAILY, FRIEND }
 
@@ -24,7 +26,11 @@ final class Player {
         long seconds;
     }
 
-    record Game(Level level, Kind kind, boolean won, int seconds, long at, String code) {
+    /** The moves are null when the game can't be watched again. */
+    record Game(Level level, Kind kind, boolean won, int seconds, long at, String code, String moves) {
+        Game withoutMoves() {
+            return new Game(level, kind, won, seconds, at, code, null);
+        }
     }
 
     /** A game that is still going. */
@@ -58,7 +64,8 @@ final class Player {
         List<Achievement> before = Achievement.reached(this);
         boolean won = board.state() == Board.State.WON;
         saved = null;
-        games.add(0, new Game(board.level, kind, won, seconds, at, board.code()));
+        games.add(0, new Game(board.level, kind, won, seconds, at, board.code(), board.moves()));
+        if (games.size() > REPLAYS_KEPT) games.set(REPLAYS_KEPT, games.get(REPLAYS_KEPT).withoutMoves());
         if (games.size() > GAMES_KEPT) games.remove(games.size() - 1);
 
         int earned = 0;
@@ -179,11 +186,13 @@ final class Player {
         JSONArray past = new JSONArray();
         for (Game game : games) {
             past.put(new JSONObject().put("level", game.level.name()).put("kind", game.kind.name())
-                    .put("won", game.won).put("seconds", game.seconds).put("at", game.at).put("code", game.code));
+                    .put("won", game.won).put("seconds", game.seconds).put("at", game.at).put("code", game.code)
+                    .putOpt("moves", game.moves));
         }
         json.put("games", past);
         if (saved != null) {
             json.put("saved", new JSONObject().put("code", saved.board.code()).put("marks", saved.board.marks())
+                    .putOpt("moves", saved.board.moves())
                     .put("shield", saved.board.hasShield()).put("kind", saved.kind.name())
                     .put("seconds", saved.seconds).put("helped", saved.helped));
         }
@@ -212,11 +221,13 @@ final class Player {
         for (int i = 0; i < past.length(); i++) {
             JSONObject game = past.getJSONObject(i);
             player.games.add(new Game(Level.valueOf(game.getString("level")), Kind.valueOf(game.getString("kind")),
-                    game.getBoolean("won"), game.getInt("seconds"), game.getLong("at"), game.getString("code")));
+                    game.getBoolean("won"), game.getInt("seconds"), game.getLong("at"), game.getString("code"),
+                    game.optString("moves", null)));
         }
         JSONObject game = json.optJSONObject("saved");
         if (game != null) {
-            Board board = Board.restore(game.getString("code"), game.getString("marks"), game.getBoolean("shield"));
+            Board board = Board.restore(game.getString("code"), game.getString("marks"), game.getBoolean("shield"),
+                    game.optString("moves", null));
             if (board != null) {
                 player.saved = new Saved(board, Kind.valueOf(game.getString("kind")), game.getInt("seconds"),
                         game.getBoolean("helped"));

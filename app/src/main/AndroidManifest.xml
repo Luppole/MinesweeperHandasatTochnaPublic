@@ -26,6 +26,7 @@
         <activity
             android:name=".GameActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+        <activity android:name=".ReplayActivity" />
         <activity android:name=".ShopActivity" />
         <activity android:name=".RecordsActivity" />
         <activity android:name=".PlayerActivity" />
