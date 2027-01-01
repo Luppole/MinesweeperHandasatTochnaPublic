@@ -65,6 +65,31 @@
     <string name="cell_mines">number %d</string>
     <string name="cell">Row %1$d, column %2$d, %3$s</string>
 
+    <string name="watch">Watch</string>
+    <string name="watch_game">Watch the game again</string>
+    <string name="replay">Replay</string>
+    <string name="replay_pause">Pause</string>
+    <string name="replay_next">Next</string>
+    <string name="replay_guesses">Guess</string>
+    <string name="replay_next_guess">Go to the next guess</string>
+    <string name="replay_place">Place in the game</string>
+    <string name="replay_move">Move %1$d of %2$d</string>
+    <string name="replay_start">The first tile is open. Tap Play to watch the rest.</string>
+    <string name="replay_proven">The numbers proved that this was safe.</string>
+    <string name="replay_guess">A guess. The numbers didn\'t prove this.</string>
+    <string name="replay_guess_safe">A guess. The numbers proved that the green tiles were safe.</string>
+    <string name="replay_boom">Boom! %s</string>
+    <string name="replay_flag">A flag goes up.</string>
+    <string name="replay_unflag">A flag is taken away.</string>
+    <string name="replay_hint">A hint is used.</string>
+    <string name="replay_super_hint">A super hint opens safe tiles.</string>
+    <string name="replay_shield">The shield goes up.</string>
+    <string name="guesses_none">No guesses</string>
+    <plurals name="guesses">
+        <item quantity="one">%d guess</item>
+        <item quantity="other">%d guesses</item>
+    </plurals>
+
     <string name="hint">Hint</string>
     <string name="hint_about">Marks tiles that are surely safe, and the numbers that prove it.</string>
     <string name="super_hint">Super hint</string>
