@@ -1,10 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="Minesweeper">MinesweeperHansasatTochna</string>
-    <string-array name="difficulty_levels">
-        <item>Easy</item>
-        <item>Medium</item>
-        <item>Hard</item>
-    </string-array>
+    <string name="app_name">Minesweeper</string>
+    <string name="first_player">Player 1</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="logo">A bomb, flags and numbers in an explosion</string>
 
+    <string name="easy">Easy</string>
+    <string name="medium">Medium</string>
+    <string name="hard">Hard</string>
+    <string name="size">Mines: %d</string>
+    <string name="best">Best: %s</string>
+    <string name="seconds">%d s</string>
+    <string name="player_points">%1$s, %2$s points</string>
+    <string name="go_on">Continue your game</string>
+    <string name="daily">Board of the day</string>
+    <string name="daily_new">The same board for everybody</string>
+    <string name="daily_done">Done for today</string>
+    <plurals name="daily_streak">
+        <item quantity="one">Won %d day in a row</item>
+        <item quantity="other">Won %d days in a row</item>
+    </plurals>
+    <string name="friend">Play a friend\'s board</string>
+    <string name="friend_about">Type the code that your friend sent. You get the same mines and the same start.</string>
+    <string name="friend_code">Code</string>
+    <string name="friend_wrong">This code isn\'t right. Check each letter.</string>
+    <string name="play">Play</string>
+    <string name="replace_title">Leave your game?</string>
+    <string name="replace_text">You have a game that isn\'t finished. A new game takes its place.</string>
+    <string name="replace_yes">Start new</string>
+    <string name="shop">Shop</string>
+    <string name="records">Records</string>
+    <string name="profile">Player</string>
+    <string name="rules">Rules</string>
+    <string name="settings">Settings</string>
 
+    <string name="home">Home</string>
+    <string name="time">Time %d</string>
+    <string name="mines_left">Mines %d</string>
+    <string name="shield_up">Shield up</string>
+    <string name="dig">Dig</string>
+    <string name="flag">Flag</string>
+    <string name="items">Items</string>
+    <string name="again">New game</string>
+    <string name="challenge">Send to a friend</string>
+    <string name="challenge_won">I cleared this Minesweeper board in %1$d s. Can you do better? Code: %2$s</string>
+    <string name="challenge_lost">This Minesweeper board got me. Can you clear it? Code: %1$s</string>
+    <string name="won">You won in %d s!</string>
+    <string name="lost">Boom! You hit a mine.</string>
+    <string name="won_points">%s points</string>
+    <string name="won_record">New record</string>
+    <string name="won_achievement">Achievement: %s</string>
+    <string name="lost_text">The board could be solved without a guess.</string>
+    <string name="no_items">You have no items. Win games to earn points, then buy items in the shop.</string>
+    <string name="item_count">%1$s (%2$d)</string>
+    <string name="first_dig">Open any tile first.</string>
+    <string name="shield_used">The shield saved you.</string>
+    <string name="hint_shown">The marked tiles are safe. The marked numbers prove it.</string>
+    <string name="board">Board, %1$d x %2$d</string>
+    <string name="cell_hidden">closed</string>
+    <string name="cell_flag">flag</string>
+    <string name="cell_empty">empty</string>
+    <string name="cell_mine">mine</string>
+    <string name="cell_mines">number %d</string>
+    <string name="cell">Row %1$d, column %2$d, %3$s</string>
+
+    <string name="hint">Hint</string>
+    <string name="hint_about">Marks tiles that are surely safe, and the numbers that prove it.</string>
+    <string name="super_hint">Super hint</string>
+    <string name="super_hint_about">Opens 5 safe tiles.</string>
+    <string name="detector">Mine detector</string>
+    <string name="detector_about">Shows every mine for 2 seconds.</string>
+    <string name="shield">Shield</string>
+    <string name="shield_about">Saves you from the next mine.</string>
+    <string name="shop_points">You have %s points</string>
+    <string name="shop_note">Games with items bring points, but don\'t set records.</string>
+    <string name="shop_price">Buy for %s</string>
+    <string name="shop_owned">You have %d</string>
+
+    <string name="records_none">Nobody has won on this level yet.</string>
+
+    <string name="players">Who plays?</string>
+    <string name="player_add">Add player</string>
+    <string name="player_rename">Rename</string>
+    <string name="player_remove">Remove</string>
+    <string name="player_remove_title">Remove %s?</string>
+    <string name="player_remove_text">The points, items and records are lost. This can\'t be undone.</string>
+    <string name="player_name">Name</string>
+    <string name="save">Save</string>
+    <string name="numbers">In numbers</string>
+    <string name="stat_games">Games</string>
+    <string name="stat_won">Won</string>
+    <string name="stat_rate">Won of all games</string>
+    <string name="stat_average">Average time</string>
+    <string name="stat_streak">Wins in a row now</string>
+    <string name="stat_longest">Most wins in a row</string>
+    <string name="percent">%d%%</string>
+    <string name="achievements">Achievements</string>
+    <string name="progress">%1$d of %2$d</string>
+    <string name="done">Done</string>
+    <string name="history">Last games</string>
+    <string name="history_none">No games yet.</string>
+    <string name="history_won">%1$s, won in %2$d s</string>
+    <string name="history_lost">%1$s, lost after %2$d s</string>
+    <string name="history_daily">%s, board of the day</string>
+    <string name="history_friend">%s, a friend\'s board</string>
+
+    <string name="first_win">Win a game</string>
+    <string name="hundred_games">Play 100 games</string>
+    <string name="fifty_wins">Win 50 games</string>
+    <string name="ten_in_a_row">Win 10 games in a row</string>
+    <string name="hard_win">Win on hard</string>
+    <string name="fast_easy">Win on easy in under 30 seconds</string>
+    <string name="fast_hard">Win on hard in under 5 minutes</string>
+    <string name="friend_board">Win a friend\'s board</string>
+    <string name="ten_items">Buy 10 items</string>
+
+    <string name="rules_goal_title">The goal</string>
+    <string name="rules_goal">Open every tile that has no mine. If you open a mine, you lose.</string>
+    <string name="rules_numbers_title">The numbers</string>
+    <string name="rules_numbers">A number says how many mines touch that tile, also at the corners. Here the 1 touches one closed tile, so that tile is the mine.</string>
+    <string name="rules_flags_title">Flags</string>
+    <string name="rules_flags">Hold a tile to put a flag on a mine, or tap Flag and then tap tiles. A tile with a flag can\'t be opened by accident.</string>
+    <string name="rules_rest_title">Open the rest</string>
+    <string name="rules_rest">When all the mines around a number have flags, tap the number to open the other tiles around it.</string>
+    <string name="rules_guess_title">No guessing</string>
+    <string name="rules_guess">The first tile is always safe, and every board can be solved by thinking. If you\'re stuck, there is a number that you haven\'t used yet.</string>
+    <string name="rules_points_title">Points</string>
+    <string name="rules_points">Every win brings points, and fast wins and hard boards bring more. Spend them in the shop.</string>
+
+    <string name="music">Music</string>
+    <string name="sounds">Explosion sound</string>
+    <string name="vibrate">Vibrate on flags</string>
+    <string name="reminder">Remind me every day at 19:00</string>
+    <string name="reminder_denied">Android doesn\'t let Minesweeper send notifications. You can change this in the settings of your phone.</string>
+    <string name="reminder_channel">Daily reminder</string>
+    <string name="reminder_title">A new board is waiting</string>
+    <string name="reminder_text">You haven\'t played the board of the day yet.</string>
+    <string name="credits">Graphics by Uri Bashkin. Music by Jorel. Made by Itamar Peretz Cohen.</string>
 </resources>
