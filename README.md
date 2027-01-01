@@ -1,74 +1,68 @@
 # Minesweeper for Android
 
-An Android take on Minesweeper with a pixel-art look, built in Java with Firebase as my final high school software engineering project (5 units).
+Minesweeper with a pixel art look. Every board can be solved by thinking, so you never lose to a guess. It began as my final software engineering project in high school.
 
-- **Game:** grid size changes with the difficulty level
-- **Accounts:** sign up by email, or play as a guest with limited features
-- **Progress:** personal records per difficulty, game history, stats and achievements
-- **Shop and inventory:** spend points earned in games on items
-- **Friends:** send requests by email and see other players' scores
-- **Extras:** daily reminders, sharing results, background music and a rules screen
+![The home screen, a game with a hint, a won game and the shop](docs/screens.png)
 
-Graphics by Uri Bashkin. Music by "Jorel."
+## What it does
 
-The full description in Hebrew is below.
+- **No guessing.** The first tile is always safe, and a solver checks each board before you get it.
+- **Hints that explain.** A hint marks tiles that are surely safe, and the numbers that prove it.
+- **Play against a friend.** After a game you can send a code such as `K7QM-2PXA`. Your friend gets the same mines and the same start.
+- **Board of the day.** Everybody gets the same one, and wins on days in a row are counted.
+- **Points and a shop.** Wins bring points that buy hints, a mine detector and a shield.
+- **Several players** on one phone, each with records, numbers, achievements and past games.
+- A game that you leave waits for you, and the board turns with the phone.
+- It works with a screen reader and with a keyboard.
 
----
+It needs no account and no internet. Everything stays on the phone.
 
-# **🎮 פרויקט מסכם בהנדסת תוכנה - 5 יח"ל**  
+## Levels
 
-<div align="center">
-  <img src="app/src/main/res/drawable/logo_texture.png" alt="Logo">
-</div>
+| Level | Board | Mines | Points for a win |
+| --- | --- | --- | --- |
+| Easy | 8 x 8 | 10 | 1000 minus the seconds |
+| Medium | 10 x 14 | 23 | 2 times (2000 minus the seconds) |
+| Hard | 12 x 20 | 45 | 3 times (3000 minus the seconds) |
 
----
+## Build it
 
-## ✨ **פיצ'רים מרכזיים:**  
-- 🟦 **המשחק עצמו:** גריד של משבצות בגודל משתנה בהתאם לרמת הקושי המכילים מאחוריהם פצצות, אריחי מספר או אריחים ריקים.  
-- 📜 **שמירת היסטוריית משחקים:** והצגתה של היסטוריית המשחקים ברשימה עם פרסוס (parsing) של המידע החי.  
-- 🏆 **רשימת שיאים אישיים:** הצגת טבלת שיאים עבור כל רמת קושי לפי שם המשתמש / המייל והזמן שלקח לו לפתור לוח.  
-- 🧍 **פרופיל אישי:** כולל יצירת שם שיופיע בטבלת השיאים - Nickname.  
-- 📊 **סטטיסטיקות:** מידע על המשתמש והמשחקים שלו - ניתוח אחוזי.  
-- 💯 **מערכת נקודות:** בהתאם לרמת קושי והזמנים.  
-- 🛒 **חנות אביזרים ושדרוגים:** קנייה של חפצים לאינווטורי באמצעות מימוש נקודות.  
-- 🎒 **אינוונטורי:** אחסון ושימוש אייטמים (פופאפ).  
-- 🥇 **מערכת הישגים - אצ'יומנטים.** - מסך בפרופיל שמציג את ההתקדמות של המשתמש בהתאם לכל אתגר שהוצב עבורו  
-- 💥 **ספלאש סקרין מותאם אישית:** עם לוגו המשחק, שם המשחק וקרדיט (בקטנה).  
-- 🔑 **מערכת משתמשים:** הרשמה לפי מייל וסיסמה, כולל מסך כניסה ואופציה לשחק כאורח.  
-- 👽 **משחק כאורח:** אופציה לשחק במשחק המלא ללא צורך ברישום אך עם גישה מוגבלת לפונקציונלות המשחק.  
-- 🤝 **מערכת חברים:** כולל הוספה, אישור/דחיית בקשות, וצפייה בניקוד של משתמשים אחרים. שליחה דרך מייל  
-- 📋 **מסך חוקים ללמידת המשחק**: מסך נפרד המלמד על המשחק והטכניקות הבסיסיות לניצחון בו  
-- ❗ **מערכת התראות - נוטיפיקציות**: התראות בנוגע לאפשרויות שונות במשחק: קנייה של חפצים בהתאם לכמות הנקודות, השלמה של יעד
-- 👾 **עיצוב מותאם אישית:** פיקסל ארט ופלטת צבעים מותאמת אישית לפרוייקט.
-- 🖱️ **אנימציות לחיצה על כפתורים.** 
-- 💢 **מסכי פופאפ:** לבחירת רמת קושי והתראות ניצחון/הפסד וכו'. 
-- 🫷 **מסכי טעינה בין מסכים.**  
-- 📞 **שירות הודעות:** שיתוף תוצאות משחק דרך מייל, הודעות, וואטסאפ.  
-- ⏲️ **התראות יומיות:** בכל יום ב-19:00.  
-- 🎶 **מוזיקת רקע ופיצוצים.** - מוזיקת רקע הפועלת מאותנטיקציה למשחק וניתנת לכיבוי בהגדרות.
-- ⚙️ **מסך הגדרות:** מסך לכיבוי מוזיקה והתראות יומיות.  
+Open the folder in Android Studio, or run:
 
----
+```sh
+./gradlew installDebug
+```
 
-## **📋 היררכיית מסכים:**  
-1. 💥 **ספלאש סקרין (מסך קופץ) ראשוני.**  
-2. 🫷 **מסך המתנה.**  
-3. 🔑 **מסך הרשמה כמשתמש.**  
-4. 🔑 **מסך כניסה למשתמש רשום או כאורח.**  
-   - 🏠 **מסך ראשי (תפריט):**  
-     - 📋 **מסך חוקים.**  
-     - ⚙️ **מסך הגדרות.**  
-     - 💢 **מסך רמת קושי (פופאפ).**  
-     - 🛒 **מסך חנות.**  
-     - 🧍 **מסך פרופיל אישי:**  
-       - 📊 **סטטיסטיקות.**  
-       - 🥇 **מסך הישגים (אצ'יומנטים).**  
-       - 🙏 **מסך בקשות חברות.**  
-     - 🎲 **מסך משחק:**  
-       - 🏆 **טבלת שיאים.**  
-       - 📜 **היסטוריית משחקים.**  
-       - 🎒 **אינוונטורי (פופאפ).**  
+It runs on Android 8 and newer.
 
-## **💡 תודות מיוחדות:**  
-- 🎨 **עיצוב גרפי מותאם אישית:** אורי בשקין.  
-- 🎵 **מוזיקת רקע:** "Jorel."  
+## How it works
+
+| File | What it does |
+| --- | --- |
+| [`Board`](app/src/main/java/io/github/luppole/minesweeper/Board.java) | The rules of one game |
+| [`Solver`](app/src/main/java/io/github/luppole/minesweeper/Solver.java) | Plays by logic alone. It checks new boards and finds hints |
+| [`Code`](app/src/main/java/io/github/luppole/minesweeper/Code.java) | Turns a board into a short code and back, and notices typing mistakes |
+| [`Player`](app/src/main/java/io/github/luppole/minesweeper/Player.java) | Points, items, records and past games |
+| [`BoardView`](app/src/main/java/io/github/luppole/minesweeper/BoardView.java) | Draws the board and turns touches into tiles |
+
+A new board is shuffled until the solver can finish it from the first tile. On a computer this takes about 2 milliseconds for a hard board.
+
+## Development
+
+```sh
+./gradlew testDebugUnitTest lintDebug
+```
+
+The tests solve boards of every level and play on the real screens. `./gradlew testDebugUnitTest -Dscreenshots=/some/folder` also saves pictures of the screens.
+
+## The school project
+
+The [first version](https://github.com/Luppole/MinesweeperHandasatTochnaPublic/tree/f913295) used Firebase for accounts, friends and a shared leaderboard. That database no longer exists, so this version keeps the players on the phone and uses codes between friends.
+
+## Credits
+
+Graphics by Uri Bashkin. Music by Jorel.
+
+## License
+
+[MIT](LICENSE)
