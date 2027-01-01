@@ -1,170 +1,168 @@
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#35524A">
+    android:orientation="vertical">
 
-    <!-- Points, Best, Time, Bombs -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:layout_marginTop="8dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        android:paddingStart="8dp"
+        android:paddingEnd="16dp">
 
         <ImageButton
-            android:id="@+id/homeButton"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginRight="200dp"
-            android:layout_marginLeft="10dp"
-            android:background="@drawable/home_texture"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
-
-
-        <TextView
-            android:id="@+id/points"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Points: --"
-            android:background="#454D45"
-            android:elevation="10dp"
-            android:fontFamily="@font/pixellari"
-            android:layout_margin="12dp"
-            android:padding="4dp"
-            android:textColor="#FFFFFF"
-            android:textStyle="bold"
-            android:textSize="16sp" />
+            android:id="@+id/home"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/home"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/home" />
 
         <TextView
-            android:id="@+id/personalBest"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Best: --"
-            android:layout_margin="12dp"
-            android:fontFamily="@font/pixellari"
-            android:textColor="#FFFFFF"
-            android:textStyle="bold"
-            android:textSize="16sp" />
+            android:id="@+id/mines"
+            style="@style/Words"
+            android:layout_width="0dp"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:textSize="20sp" />
 
         <TextView
-            android:id="@+id/timer"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Time: --"
-            android:layout_margin="12dp"
-            android:fontFamily="@font/pixellari"
-            android:textColor="#FFFFFF"
-            android:textStyle="bold"
-            android:textSize="16sp" />
+            android:id="@+id/shield"
+            style="@style/Words"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/shield_up"
+            android:textColor="@color/gold"
+            android:visibility="invisible"
+            tools:visibility="visible" />
 
         <TextView
-            android:id="@+id/bombCounter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Bombs Left: --"
-            android:background="#454D45"
-            android:elevation="10dp"
-            android:layout_margin="12dp"
-            android:padding="4dp"
-            android:fontFamily="@font/pixellari"
-            android:textColor="#FFFFFF"
-            android:textStyle="bold"
-            android:textSize="16sp" />
+            android:id="@+id/time"
+            style="@style/Words"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:textSize="20sp" />
     </LinearLayout>
 
-    <!-- Grid Layout -->
-    <androidx.gridlayout.widget.GridLayout
-        android:id="@+id/gridLayout"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:background="#627C85"
-        android:padding="8dp"
-        android:elevation="4dp"
-        app:layout_constraintBottom_toTopOf="@id/buttonPanel"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-    </androidx.gridlayout.widget.GridLayout>
-
-
-    <!-- Button Panel -->
+    <!-- Beside each other when the phone lies on its side. -->
     <LinearLayout
-        android:id="@+id/buttonPanel"
+        android:id="@+id/body"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:paddingHorizontal="16dp">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <!-- Reset Button -->
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/resetButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/custom_background_reset"
-            android:text="Reset"
-            android:fontFamily="@font/pixellari"
-            android:textSize="24sp"
-            android:textColor="#FFFFFF"
-            android:layout_margin="10dp" />
-
-        <!-- Add Space Between Buttons -->
-        <Space
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
+        <io.github.luppole.minesweeper.BoardView
+            android:id="@+id/board"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
             android:layout_weight="1" />
 
-        <!-- Leaderboard Button -->
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/leaderboardButton"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:id="@+id/side"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="8dp"
-            android:background="@drawable/custom_background_utils"
-            android:fontFamily="@font/pixellari"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:text="Leaderboard 🏆" />
+            android:gravity="bottom"
+            android:orientation="vertical">
 
+            <TextView
+                android:id="@+id/message"
+                style="@style/Words.Soft"
+                android:accessibilityLiveRegion="polite"
+                android:gravity="center"
+                android:minHeight="28dp"
+                android:paddingStart="16dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="16dp" />
 
-        <!-- Game History Button -->
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/gameHistoryButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:background="@drawable/custom_background_utils"
-            android:fontFamily="@font/pixellari"
-            android:paddingHorizontal="6dp"
-            android:textAlignment="center"
-            android:elevation="10dp"
-            android:textSize="16sp"
-            android:textColor="#FFFFFF"
-            android:text="Game History 📜" />
+            <LinearLayout
+                android:id="@+id/tools"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="12dp">
 
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/inventoryButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Inventory 🎒"
-            android:layout_margin="10dp"
-            android:elevation="10dp"
-            android:fontFamily="@font/pixellari"
-            android:background="@drawable/custom_background_other"
-            android:textColor="#FFFFFF"
-            android:layout_marginTop="16dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/gridLayout" />
+                <TextView
+                    android:id="@+id/dig"
+                    style="@style/Tile"
+                    android:layout_width="0dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/dig" />
 
+                <TextView
+                    android:id="@+id/flag"
+                    style="@style/Tile"
+                    android:layout_width="0dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/flag" />
+
+                <TextView
+                    android:id="@+id/items"
+                    style="@style/Tile"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/items" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/result"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="12dp"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:id="@+id/result_title"
+                    style="@style/Words"
+                    android:gravity="center"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:id="@+id/result_text"
+                    style="@style/Words.Soft"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center" />
+
+                <LinearLayout
+                    android:id="@+id/result_buttons"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/challenge"
+                        style="@style/Tile"
+                        android:layout_width="0dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:text="@string/challenge" />
+
+                    <TextView
+                        android:id="@+id/again"
+                        style="@style/Tile.Gold"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="@string/again" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

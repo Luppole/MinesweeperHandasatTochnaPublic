@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="24dp"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/name"
+            style="@style/Words"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:textSize="22sp" />
+
+        <TextView
+            android:id="@+id/owned"
+            style="@style/Words.Soft"
+            android:layout_width="wrap_content" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/about"
+        style="@style/Words.Soft" />
+
+    <TextView
+        android:id="@+id/buy"
+        style="@style/Tile" />
+</LinearLayout>

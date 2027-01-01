@@ -1,9 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#6200EE</color>
-    <color name="primaryDark">#3700B3</color>
-    <color name="secondary">#03DAC5</color>
-    <color name="background">#F5F5F5</color>
-    <color name="error">#B00020</color>
-    <color name="textPrimary">#000000</color>
-    <color name="textSecondary">#757575</color>
+    <!-- The colors of the tiles and the old screens. -->
+    <color name="felt">#35524A</color>
+    <color name="felt_dark">#29413A</color>
+    <color name="on_felt">#FFFFFF</color>
+    <color name="on_felt_soft">#C6D6D0</color>
+    <color name="tile">#CACBD0</color>
+    <color name="tile_light">#E6E7EC</color>
+    <color name="tile_dark">#9C9DA8</color>
+    <color name="ink">#262626</color>
+    <color name="gold">#E8B62D</color>
+    <color name="gold_light">#F7D878</color>
+    <color name="gold_dark">#A87C10</color>
 </resources>
