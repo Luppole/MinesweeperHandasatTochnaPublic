@@ -159,10 +159,10 @@ public class BoardTest {
         board.toggleFlag(find(board, true));
         board.dig(find(board, false));
         board.raiseShield();
-        Board later = Board.restore(board.code(), board.marks(), board.hasShield());
+        Board later = Board.restore(board.code(), board.marks(), board.hasShield(), board.moves());
         assertEquals(board.marks(), later.marks());
         assertEquals(Board.State.PLAYING, later.state());
         assertTrue(later.hasShield());
-        assertNull(Board.restore("broken", "", false));
+        assertNull(Board.restore("broken", "", false, null));
     }
 }

@@ -6,6 +6,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 /** One game: where the mines are, what is open and what is flagged. Cells are numbered by rows. */
 final class Board {
@@ -22,6 +23,8 @@ final class Board {
     private int start = -1;
     private int exploded = -1;
     private boolean shield;
+    /** Every move since the first cell, for the replay. Null when its beginning isn't known. */
+    private StringBuilder moves = new StringBuilder();
 
     Board(Level level, int seed) {
         this.level = level;
@@ -63,16 +66,55 @@ final class Board {
         spread(first, open);
     }
 
+    /** The same mines and first cell with nothing else open. */
+    Board fromStart() {
+        Board board = new Board(level, seed);
+        board.mines = mines;
+        board.start = start;
+        board.state = State.PLAYING;
+        board.spread(start, board.open);
+        return board;
+    }
+
+    private void record(char kind, Iterable<Integer> cells) {
+        if (moves == null) return;
+        if (moves.length() > 0) moves.append(' ');
+        moves.append(kind);
+        String between = "";
+        for (int cell : cells) {
+            moves.append(between).append(cell);
+            between = "+";
+        }
+    }
+
+    /** The moves as text, such as "d14 f3", or null for a game that an older version began. */
+    String moves() {
+        return moves == null ? null : moves.toString();
+    }
+
+    private int countOpen() {
+        int count = 0;
+        for (boolean one : open) if (one) count++;
+        return count;
+    }
+
     /** Opens a cell. On an open number with enough flags around it, opens the rest around it. */
     void dig(int cell) {
-        if (state == State.NEW) begin(cell);
-        else if (state != State.PLAYING || flags[cell]) return;
+        if (state == State.NEW) {
+            begin(cell);
+            checkWin();
+            return;
+        }
+        int before = countOpen();
+        if (state != State.PLAYING || flags[cell]) return;
         else if (!open[cell]) uncover(cell);
         else if (!mines[cell] && number(cell) > 0 && marked(cell) == number(cell)) {
             for (int near : neighbors[cell]) {
                 if (!open[near] && !flags[near] && state == State.PLAYING) uncover(near);
             }
         }
+        // Taps that change nothing are left out.
+        if (countOpen() > before || state == State.LOST) record('d', List.of(cell));
         checkWin();
     }
 
@@ -113,15 +155,33 @@ final class Board {
     }
 
     void toggleFlag(int cell) {
-        if (state == State.PLAYING && !open[cell]) flags[cell] = !flags[cell];
+        if (state != State.PLAYING || open[cell]) return;
+        flags[cell] = !flags[cell];
+        record('f', List.of(cell));
     }
 
     /** A cell that is surely safe and the numbers that prove it. It takes wrong flags away. */
     Solver.Step hint() {
         if (state != State.PLAYING) return null;
         Solver.Step step = Solver.next(this, open);
-        if (step != null) for (int cell : step.safe()) flags[cell] = false;
+        if (step != null) {
+            for (int cell : step.safe()) flags[cell] = false;
+            record('h', step.safe());
+        }
         return step;
+    }
+
+    /** The cells that an open number could be opening when it is tapped, or the closed cell itself. */
+    List<Integer> targets(int cell) {
+        if (!open[cell]) return List.of(cell);
+        List<Integer> found = new ArrayList<>();
+        for (int near : neighbors[cell]) if (!open[near] && !flags[near]) found.add(near);
+        return found;
+    }
+
+    /** Every closed cell that the open numbers prove to be safe. */
+    Set<Integer> provenSafe() {
+        return Solver.allSafe(this, open);
     }
 
     /** Opens some safe cells that are still closed. */
@@ -130,15 +190,35 @@ final class Board {
         List<Integer> safe = new ArrayList<>();
         for (int cell = 0; cell < open.length; cell++) if (!open[cell] && !mines[cell]) safe.add(cell);
         Collections.shuffle(safe);
-        for (int cell : safe.subList(0, Math.min(count, safe.size()))) {
+        openSafe(safe.subList(0, Math.min(count, safe.size())));
+    }
+
+    private void openSafe(List<Integer> cells) {
+        for (int cell : cells) {
             flags[cell] = false;
             spread(cell, open);
         }
+        record('o', cells);
         checkWin();
+    }
+
+    /** Does one move of a replay again. */
+    void repeat(char kind, List<Integer> cells) {
+        switch (kind) {
+            case 'd' -> dig(cells.get(0));
+            case 'f' -> toggleFlag(cells.get(0));
+            case 'h' -> {
+                for (int cell : cells) flags[cell] = false;
+            }
+            case 'o' -> openSafe(cells);
+            case 's' -> raiseShield();
+            default -> throw new IllegalArgumentException("Unknown move " + kind);
+        }
     }
 
     void raiseShield() {
         shield = true;
+        record('s', List.of());
     }
 
     boolean hasShield() {
@@ -194,7 +274,8 @@ final class Board {
         return text.toString();
     }
 
-    static Board restore(String code, String marks, boolean shield) {
+    /** The moves are null in a game that an older version saved. */
+    static Board restore(String code, String marks, boolean shield, String moves) {
         Board board = Code.read(code);
         if (board == null || marks.length() != board.open.length) return null;
         for (int cell = 0; cell < board.open.length; cell++) {
@@ -202,6 +283,7 @@ final class Board {
             board.flags[cell] = marks.charAt(cell) == 'f';
         }
         board.shield = shield;
+        board.moves = moves == null ? null : new StringBuilder(moves);
         return board;
     }
 }
