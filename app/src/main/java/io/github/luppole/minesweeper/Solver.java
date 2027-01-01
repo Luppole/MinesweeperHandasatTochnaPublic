@@ -21,6 +21,8 @@ final class Solver {
     private final boolean[] open;
     /** For each cell that is surely a mine, the numbers that prove it. */
     private final Set<Integer>[] known;
+    /** Closed cells that are surely safe. Only filled when all of them are wanted. */
+    private final Set<Integer> clear = new TreeSet<>();
 
     @SuppressWarnings("unchecked")
     private Solver(Board board, boolean[] open) {
@@ -32,6 +34,13 @@ final class Solver {
     /** The next step for a player who sees these open cells, or null when only a guess is left. */
     static Step next(Board board, boolean[] open) {
         return new Solver(board, open).next();
+    }
+
+    /** Every closed cell that is surely safe for a player who sees these open cells. */
+    static Set<Integer> allSafe(Board board, boolean[] open) {
+        Solver solver = new Solver(board, open);
+        for (Step step = solver.next(); step != null; step = solver.next()) solver.clear.addAll(step.safe);
+        return solver.clear;
     }
 
     /** Can the board be finished from its first cell without a guess? */
@@ -98,7 +107,7 @@ final class Solver {
                 else if (known[near] != null) {
                     mines--;
                     from.addAll(known[near]);
-                } else if (!open[near]) cells.add(near);
+                } else if (!open[near] && !clear.contains(near)) cells.add(near);
             }
             if (!cells.isEmpty()) facts[cell] = new Fact(cells, mines, from);
         }
@@ -122,7 +131,7 @@ final class Solver {
         for (int cell = 0; cell < open.length; cell++) {
             if (known[cell] != null) because.addAll(known[cell]);
             if (known[cell] != null || open[cell] && board.isMine(cell)) mines++;
-            else if (!open[cell]) safe.add(cell);
+            else if (!open[cell] && !clear.contains(cell)) safe.add(cell);
         }
         return mines == board.level.mines && !safe.isEmpty() ? new Step(safe, because) : null;
     }
