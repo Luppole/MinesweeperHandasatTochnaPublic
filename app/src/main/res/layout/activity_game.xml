@@ -140,6 +140,11 @@
                     android:layout_marginTop="4dp"
                     android:gravity="center" />
 
+                <TextView
+                    android:id="@+id/watch"
+                    style="@style/Tile"
+                    android:text="@string/watch_game" />
+
                 <LinearLayout
                     android:id="@+id/result_buttons"
                     android:layout_width="match_parent"
